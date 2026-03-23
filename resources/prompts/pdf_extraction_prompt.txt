@@ -1,0 +1,32 @@
+Extrae información de esta cotización de seguro de auto argentina y devuelve SOLO JSON válido:
+
+{
+  "company": "<nombre de la aseguradora>",
+  "coverage_type": "<tipo de cobertura completo>",
+  "monthly_price": <precio mensual como número sin símbolos>,
+  "annual_price": <precio anual como número o null>,
+  "titulo": "<código del plan si existe>",
+  "marketing_title": "<título comercial si existe>",
+  "normalized_grade": "<clasificación: liability|basic|third_party_complete|all_risk>",
+  "sum_insured_text": "<suma asegurada como aparece>",
+  "features_tags": ["<lista de coberturas principales>"],
+  "details": {
+    "<Nombre Cobertura>": "<Descripción con límites>"
+  },
+  "external_code": "<código del producto si existe>",
+  "external_quote_id": "<ID de cotización si existe>",
+  "confidence_score": <0.0 a 1.0, tu confianza en la extracción>
+}
+
+CLASIFICACIÓN (normalized_grade):
+- liability: SOLO Responsabilidad Civil
+- basic: RC + (Robo Total O Incendio Total)
+- third_party_complete: RC + Robo + Incendio + (Cristales O Granizo)
+- all_risk: Cobertura completa incluyendo daños propios
+
+REGLAS IMPORTANTES:
+- NO inventes información que no esté en el PDF
+- El precio debe ser numérico limpio (sin $, sin comas, sin puntos de miles)
+- Si no estás seguro de algún campo, baja el confidence_score
+- features_tags debe ser un array de strings simples
+- details debe ser un objeto con pares clave-valor
