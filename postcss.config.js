@@ -1,6 +1,6 @@
 export default {
     plugins: {
-        tailwindcss: {},
+        // tailwindcss is handled by @tailwindcss/vite
         autoprefixer: {},
     },
 };

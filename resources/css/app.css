@@ -48,9 +48,40 @@
 }
 
 /* ══════════════════════════════════════════════
-   DARK MODE
+   DARK MODE — explicit toggle
 ══════════════════════════════════════════════ */
-[data-theme="dark"],
+[data-theme="dark"] {
+  --bg-app:    #0a0b0f;
+  --bg-card:   #13151c;
+  --bg-raised: #1e2130;
+  --text-1:    #c0c3d8;
+  --text-2:    #9499b8;
+  --text-3:    #6b7194;
+  --border:    #2d3148;
+  --border-sub:#2d3148;
+
+  --accent-50:  #1a1a2e;
+  --accent-100: #1e1e3f;
+  --accent-700: #4a4de8;
+  --shadow-card: 0 1px 4px rgba(0,0,0,.3);
+  --shadow-focus: 0 0 0 3px rgba(155,157,251,.45);
+
+  /* Sidebar dark */
+  --sb-bg:              #0a0b0f;
+  --sb-border:          #1e2130;
+  --sb-divider:         #1e2130;
+  --sb-logo-text:       #eff0f7;
+  --sb-group-label:     #454a66;
+  --sb-item-text:       #6b7194;
+  --sb-item-hover-bg:   #1e2130;
+  --sb-item-hover-text: #c0c3d8;
+  --sb-collapse-text:   #454a66;
+  --sb-collapse-hover:  #1e2130;
+}
+
+/* ══════════════════════════════════════════════
+   DARK MODE — OS fallback (system preference)
+══════════════════════════════════════════════ */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg-app:    #0a0b0f;
@@ -135,6 +166,12 @@ body {
     color: var(--text-2);
   }
   .btn-ghost:hover { background: var(--border-sub); color: var(--text-1); }
+  .btn-submit {
+    @apply px-5 py-2.5 text-sm font-semibold text-white bg-[#16a349]
+           rounded-[10px] hover:bg-[#15803d] active:scale-[.98]
+           disabled:opacity-50 disabled:cursor-not-allowed
+           flex items-center justify-center gap-1.5;
+  }
 
   .card {
     background: var(--bg-card);
